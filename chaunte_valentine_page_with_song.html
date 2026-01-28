@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chaunté 💛 Theo — Valentine?</title>
+  <meta name="description" content="A tiny love-letter webpage asking Chaunté to be Theo's Valentine." />
+  <style>
+    :root{
+      --sage:#8FA98B;
+      --sage-dark:#6E8C6B;
+      --burnt:#C7643B;
+      --burnt-dark:#A44D2A;
+      --ink:#1f2328;
+      --paper:#fbfaf7;
+      --shadow: 0 20px 60px rgba(0,0,0,.14);
+      --radius: 20px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background:
+        radial-gradient(1000px 600px at 15% 10%, rgba(143,169,139,.22), transparent 60%),
+        radial-gradient(900px 540px at 85% 20%, rgba(199,100,59,.18), transparent 60%),
+        radial-gradient(900px 600px at 70% 90%, rgba(202,162,77,.14), transparent 60%),
+        linear-gradient(180deg, #ffffff, var(--paper));
+      overflow-x:hidden;
+    }
+
+    .hearts{position:fixed; inset:0; pointer-events:none; z-index:1;}
+    .heart{
+      position:absolute; width:14px;height:14px; transform: rotate(45deg);
+      opacity:0; filter: drop-shadow(0 4px 10px rgba(0,0,0,.15));
+      animation: floatUp 8s linear infinite;
+    }
+    .heart::before, .heart::after{
+      content:""; position:absolute; width:14px;height:14px; border-radius:50%; background:inherit;
+    }
+    .heart::before{left:-7px; top:0}
+    .heart::after{left:0; top:-7px}
+    @keyframes floatUp{
+      0%{transform: translateY(30px) rotate(45deg) scale(.9); opacity:0}
+      10%{opacity:.9}
+      70%{opacity:.75}
+      100%{transform: translateY(-120vh) rotate(45deg) scale(1.2); opacity:0}
+    }
+
+    .wrap{position:relative; z-index:2; min-height:100%; display:flex; align-items:center; justify-content:center;
+      padding: clamp(18px, 4vw, 40px);}
+    .card{
+      width: min(920px, 100%);
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(30,35,40,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+      position:relative;
+    }
+    .topband{
+      background: linear-gradient(90deg, rgba(143,169,139,.22), rgba(199,100,59,.18));
+      padding: 22px 22px 18px;
+      border-bottom: 1px solid rgba(30,35,40,.08);
+      display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    }
+    .badge{display:inline-flex; align-items:center; gap:10px; padding:10px 14px;
+      background: rgba(255,255,255,.78); border: 1px solid rgba(30,35,40,.10); border-radius: 999px;
+      font-weight:600; letter-spacing:.2px;}
+    .dot{width:10px;height:10px;border-radius:50%; background: var(--sage);
+      box-shadow: 0 0 0 4px rgba(143,169,139,.18);}
+    .date{font-size:14px; opacity:.8;}
+
+    .content{padding: clamp(18px, 4vw, 40px); display:grid; grid-template-columns: 1.1fr .9fr;
+      gap: clamp(18px, 3vw, 28px);}
+    @media (max-width: 860px){.content{grid-template-columns:1fr}}
+
+    .title{margin:0; font-size: clamp(28px, 4vw, 44px); line-height:1.1; letter-spacing:-.6px;}
+    .script{font-family: ui-serif, Georgia, "Times New Roman", Times, serif; font-style: italic; color: var(--sage-dark); font-weight: 600;}
+    .subtitle{margin:.35rem 0 0; opacity:.78; font-size: 15px;}
+
+    .letter{
+      margin-top: 18px; background: rgba(251,250,247,.72); border: 1px solid rgba(30,35,40,.08);
+      border-radius: 18px; padding: 18px 18px 14px; position:relative;
+    }
+    .letter:before{
+      content:""; position:absolute; inset: -2px; border-radius: 20px;
+      background: linear-gradient(135deg, rgba(143,169,139,.35), rgba(199,100,59,.25), rgba(202,162,77,.22));
+      filter: blur(14px); opacity:.35; z-index:-1;
+    }
+    .letter p{margin: 0 0 12px; font-size: 16px; line-height: 1.7;}
+    .signature{display:flex; gap:10px; align-items:baseline; margin-top: 10px; padding-top: 12px;
+      border-top: 1px dashed rgba(30,35,40,.18);}
+    .sigName{font-weight: 800; color: var(--burnt-dark);}
+    .sigNote{opacity:.75; font-size: 14px;}
+
+    .panel{border-radius: 18px; border: 1px solid rgba(30,35,40,.08); background: rgba(255,255,255,.70);
+      padding: 18px; display:flex; flex-direction:column; gap:12px;}
+    .miniTitle{font-weight:800; letter-spacing:.2px; margin:0; display:flex; align-items:center; justify-content:space-between; gap:10px;}
+    .tag{font-size:12px; padding:6px 10px; border-radius:999px; background: rgba(143,169,139,.14);
+      border: 1px solid rgba(143,169,139,.28); color: var(--sage-dark); white-space:nowrap;}
+
+    .choices{display:grid; gap:10px; margin-top:6px;}
+    .btn{appearance:none; border: 1px solid rgba(30,35,40,.12); background: rgba(251,250,247,.85);
+      padding: 12px 14px; border-radius: 14px; font-weight: 700; cursor:pointer;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease; text-align:left;}
+    .btn:hover{background: rgba(255,255,255,.95); border-color: rgba(199,100,59,.35); transform: translateY(-1px);}
+    .btn:active{transform: translateY(0px) scale(.99)}
+    .btn .small{display:block; font-weight:600; opacity:.72; font-size: 12.5px; margin-top: 2px;}
+
+    .bigAsk{margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(30,35,40,.10); display:grid; gap:10px;}
+    .ctaRow{display:flex; gap:10px; flex-wrap:wrap;}
+    .cta{flex: 1 1 160px; text-align:center; padding: 12px 14px; border-radius: 14px; border: 0;
+      cursor:pointer; font-weight: 900; letter-spacing:.2px; transition: transform .08s ease, filter .2s ease;}
+    .cta.yes{background: linear-gradient(135deg, rgba(143,169,139,.95), rgba(110,140,107,.95)); color:#0b1a0f;}
+    .cta.more{background: linear-gradient(135deg, rgba(199,100,59,.92), rgba(164,77,42,.92)); color:#fff;}
+    .cta:hover{filter: brightness(1.03)}
+    .cta:active{transform: scale(.99)}
+
+    .reply{min-height: 64px; border-radius: 14px; background: rgba(143,169,139,.10);
+      border: 1px solid rgba(143,169,139,.22); padding: 12px 12px; line-height:1.5; font-size: 14.5px;
+      display:flex; align-items:center;}
+
+    .footer{padding: 18px 22px 22px; border-top: 1px solid rgba(30,35,40,.08);
+      display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; opacity:.78; font-size: 13px;}
+    .hint{display:inline-flex; gap:8px; align-items:center;}
+    .pill{padding:5px 10px; border-radius:999px; border: 1px solid rgba(30,35,40,.10);
+      background: rgba(255,255,255,.72); font-weight:700;}
+
+    .pop{animation: pop .55s ease;}
+    @keyframes pop{0%{transform: scale(.98)} 45%{transform: scale(1.02)} 100%{transform: scale(1)}}
+
+    /* Hidden YouTube iframe (audio-only vibe) */
+    #ytWrap{position:absolute; width:1px; height:1px; overflow:hidden; left:-9999px; top:-9999px;}
+    .nowPlaying{font-size:12.5px; opacity:.75; display:flex; align-items:center; gap:8px;}
+    .pulse{width:8px;height:8px;border-radius:50%; background: var(--burnt);
+      box-shadow: 0 0 0 0 rgba(199,100,59,.55); animation: pulse 1.2s infinite; display:none;}
+    @keyframes pulse{
+      0% { box-shadow: 0 0 0 0 rgba(199,100,59,.55); }
+      70% { box-shadow: 0 0 0 10px rgba(199,100,59,0); }
+      100% { box-shadow: 0 0 0 0 rgba(199,100,59,0); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts" aria-hidden="true" id="hearts"></div>
+
+  <div id="ytWrap" aria-hidden="true"><div id="ytPlayer"></div></div>
+
+  <main class="wrap">
+    <article class="card" role="region" aria-label="Valentine love letter">
+      <header class="topband">
+        <div class="badge"><span class="dot" aria-hidden="true"></span><span>For <strong>Chaunté</strong> 💛</span></div>
+        <div class="date" id="dateText">Made with love.</div>
+      </header>
+
+      <section class="content">
+        <div>
+          <h1 class="title">To my favorite person, <span class="script">my peace and my laughter</span></h1>
+          <p class="subtitle">A little note from <strong>Theo</strong> (who is currently smiling like a fool).</p>
+
+          <div class="letter" id="letter">
+            <p>Chaunté,</p>
+            <p>I don’t know how you do it, but you make life feel lighter. You’ve become my safe place, my best friend, and the part of my day I look forward to the most.</p>
+            <p>I’m grateful for how you love — with patience, with warmth, and with that quiet strength that makes me want to be better. If love had a “home,” it would probably look like us… and sound like us laughing.</p>
+            <p>So here’s my simple question (with my whole heart behind it): <strong style="color:var(--burnt-dark)">will you be my Valentine?</strong></p>
+            <div class="signature"><span class="sigName">— Theo</span><span class="sigNote">(forever your #1 fan)</span></div>
+          </div>
+        </div>
+
+        <aside class="panel" aria-label="Playful choices">
+          <h2 class="miniTitle">Quick question, m’lady 😌 <span class="tag">no wrong answers</span></h2>
+
+          <div class="choices">
+            <button class="btn" id="playSongBtn" type="button" data-reply="Song queued 🎶<br>Now press play and let Luther do the talking.">
+              Tap to play our song: “So Amazing”
+              <span class="small">Luther Vandross — because you deserve classics.</span>
+            </button>
+
+            <div class="nowPlaying" aria-live="polite">
+              <span class="pulse" id="pulseDot"></span>
+              <span id="nowPlayingText">Not playing yet (tap the song button first).</span>
+            </div>
+
+            <button class="btn" data-reply="Option A locked in ✅<br>Now come get your Valentine hug.">
+              Option A: “Yes, obviously.” <span class="small">Confidence looks good on you 😮‍💨</span>
+            </button>
+            <button class="btn" data-reply="Option B accepted 💌<br>That’s the energy I’m talking about.">
+              Option B: “I’ve been waiting!” <span class="small">We love a woman who knows the assignment.</span>
+            </button>
+            <button class="btn" data-reply="Option C received 💛<br>I will handle it with care (and snacks).">
+              Option C: “Take my heart, sir.” <span class="small">Sir is blushing. Sir is grateful.</span>
+            </button>
+          </div>
+
+          <div class="bigAsk">
+            <p style="margin:0; font-weight:800;">Final answer time:</p>
+            <div class="ctaRow">
+              <button class="cta yes" id="yesBtn" type="button">YES 💛</button>
+              <button class="cta more" id="moreBtn" type="button">ABSOLUTELY YES ❤️</button>
+            </div>
+
+            <div class="reply" id="replyBox" aria-live="polite">Tap the song… then pick your answer 😉</div>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="footer">
+        <div class="hint"><span class="pill">Tip</span><span>Tap the song button first (phones don’t allow surprise music—sadly).</span></div>
+        <div>Made for Chaunté • 2026</div>
+      </footer>
+    </article>
+  </main>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    // Date
+    const d = new Date();
+    document.getElementById('dateText').textContent =
+      d.toLocaleDateString(undefined, { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+    const replyBox = document.getElementById('replyBox');
+    const letter = document.getElementById('letter');
+    const playSongBtn = document.getElementById('playSongBtn');
+    const nowPlayingText = document.getElementById('nowPlayingText');
+    const pulseDot = document.getElementById('pulseDot');
+
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if(btn.id === 'playSongBtn') return;
+        replyBox.innerHTML = btn.dataset.reply;
+        letter.classList.remove('pop'); void letter.offsetWidth; letter.classList.add('pop');
+        burstHearts(10);
+      });
+    });
+
+    document.getElementById('yesBtn').addEventListener('click', () => {
+      replyBox.innerHTML = "It’s official 💛<br><strong>Chaunté + Theo</strong> — Valentine mode: <em>ON</em>.";
+      burstHearts(22);
+    });
+    document.getElementById('moreBtn').addEventListener('click', () => {
+      replyBox.innerHTML = "ABSOLUTELY YES detected ❤️<br>Deploying kisses, snacks, and a cute date immediately.";
+      burstHearts(32); confettiBurst();
+    });
+
+    const heartsLayer = document.getElementById('hearts');
+    function makeHeart(x, y, color, dur, size){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.style.left = x + 'px';
+      h.style.top = y + 'px';
+      h.style.background = color;
+      h.style.animationDuration = dur + 's';
+      h.style.width = size + 'px';
+      h.style.height = size + 'px';
+      heartsLayer.appendChild(h);
+      setTimeout(() => h.remove(), dur * 1000);
+    }
+
+    function burstHearts(count){
+      const colors = ['rgba(143,169,139,.95)','rgba(199,100,59,.92)','rgba(202,162,77,.92)','rgba(110,140,107,.92)'];
+      const rect = document.querySelector('.card').getBoundingClientRect();
+      for(let i=0;i<count;i++){
+        const x = rect.left + Math.random() * rect.width;
+        const y = rect.top + rect.height - 30 + Math.random()*40;
+        const c = colors[Math.floor(Math.random()*colors.length)];
+        const dur = 5.5 + Math.random()*4.5;
+        const size = 10 + Math.random()*10;
+        makeHeart(x, y, c, dur, size);
+      }
+    }
+
+    (function ambient(){
+      const colors = ['rgba(143,169,139,.55)','rgba(199,100,59,.45)','rgba(202,162,77,.40)'];
+      setInterval(() => {
+        const x = Math.random() * window.innerWidth;
+        const y = window.innerHeight - 20;
+        const c = colors[Math.floor(Math.random()*colors.length)];
+        makeHeart(x, y, c, 9 + Math.random()*4, 10 + Math.random()*8);
+      }, 700);
+    })();
+
+    function confettiBurst(){
+      const count = 60;
+      const rect = document.querySelector('.card').getBoundingClientRect();
+      for(let i=0;i<count;i++){
+        const s = document.createElement('span');
+        s.style.position='fixed';
+        s.style.left = (rect.left + rect.width/2) + 'px';
+        s.style.top  = (rect.top + rect.height/2) + 'px';
+        s.style.width = '6px';
+        s.style.height = '10px';
+        s.style.borderRadius = '2px';
+        s.style.background = ['rgba(143,169,139,.95)','rgba(199,100,59,.92)','rgba(202,162,77,.92)','rgba(245,245,245,.95)'][i%4];
+        s.style.zIndex = 3;
+        s.style.pointerEvents='none';
+        const angle = Math.random()*Math.PI*2;
+        const dist = 120 + Math.random()*180;
+        const dx = Math.cos(angle)*dist;
+        const dy = Math.sin(angle)*dist - 80;
+        const rot = (Math.random()*360)|0;
+        const dur = 900 + Math.random()*700;
+        s.animate([
+          { transform: `translate(0,0) rotate(0deg)`, opacity: 1 },
+          { transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg)`, opacity: 0 }
+        ], { duration: dur, easing: 'cubic-bezier(.12,.8,.2,1)', fill: 'forwards' });
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(), dur+50);
+      }
+    }
+
+    // YouTube audio (hidden)
+    let player;
+    let ytReady = false;
+
+    function setPlayingUI(isPlaying){
+      if(isPlaying){
+        pulseDot.style.display = 'inline-block';
+        nowPlayingText.textContent = 'Now playing: “So Amazing” — Luther Vandross';
+        playSongBtn.innerHTML = 'PLAYING 🎶<span class="small">Tap again to pause / resume.</span>';
+      } else {
+        pulseDot.style.display = 'none';
+        nowPlayingText.textContent = 'Paused.';
+        playSongBtn.innerHTML = 'Tap to play our song: “So Amazing”<span class="small">Luther Vandross — because you deserve classics.</span>';
+      }
+    }
+
+    function onYouTubeIframeAPIReady(){
+      player = new YT.Player('ytPlayer', {
+        height: '1',
+        width: '1',
+        videoId: 'yq840BYK9Bk',
+        playerVars: { autoplay: 0, controls: 0, rel: 0, playsinline: 1, modestbranding: 1 },
+        events: {
+          'onReady': () => { ytReady = true; },
+          'onStateChange': (e) => {
+            if(e.data === YT.PlayerState.PLAYING) setPlayingUI(true);
+            if(e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) setPlayingUI(false);
+          }
+        }
+      });
+    }
+
+    playSongBtn.addEventListener('click', () => {
+      replyBox.innerHTML = playSongBtn.dataset.reply;
+      letter.classList.remove('pop'); void letter.offsetWidth; letter.classList.add('pop');
+      burstHearts(12);
+
+      if(!ytReady || !player){
+        nowPlayingText.textContent = 'Loading song... (tap again in a second)';
+        return;
+      }
+
+      const state = player.getPlayerState();
+      if(state === YT.PlayerState.PLAYING) player.pauseVideo();
+      else player.playVideo();
+    });
+  </script>
+</body>
+</html>
